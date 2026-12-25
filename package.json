@@ -9,21 +9,20 @@
 		"preview": "astro preview",
 		"astro": "astro"
 	},
+	"engines": {
+		"node": "24.x"
+	},
 	"overrides": {
 		"usehooks-ts": {
 			"react": "^19"
-		},
-		"pure-react-carousel": {
-			"react": "^19",
-			"react-dom": "^19"
 		}
 	},
 	"dependencies": {
-		"@astrojs/alpinejs": "0.4.1",
-		"@astrojs/check": "0.9.4",
-		"@astrojs/react": "4.1.2",
-		"@astrojs/tailwind": "5.1.2",
-		"@astrojs/vercel": "7.8.1",
+		"@astrojs/alpinejs": "^0.4.9",
+		"@astrojs/check": "^0.9.12",
+		"@astrojs/react": "^4.4.2",
+		"@astrojs/tailwind": "^6.0.2",
+		"@astrojs/vercel": "^9.0.5",
 		"@auth/core": "0.37.4",
 		"@libsql/client": "0.14.0",
 		"@nanostores/persistent": "0.10.2",
@@ -32,12 +31,9 @@
 		"@types/react": "19.0.2",
 		"@types/react-dom": "19.0.2",
 		"alpinejs": "3.14.8",
-		"astro": "4.16.2",
+		"astro": "^5.18.2",
 		"auth-astro": "4.2.0",
 		"nanostores": "0.11.3",
-		"node-fetch": "3.3.2",
-		"node-jose": "2.2.0",
-		"pure-react-carousel": "1.32.0",
 		"react": "19.0.0",
 		"react-dom": "19.0.0",
 		"react-responsive-carousel": "3.2.23",

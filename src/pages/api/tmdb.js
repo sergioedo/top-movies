@@ -1,4 +1,3 @@
-import fetch from 'node-fetch';
 import { saveMovie, deleteMoviesByYear } from '@libs/turso';
 
 const TMDB_API_KEY = import.meta.env.TMDB_API_KEY;
