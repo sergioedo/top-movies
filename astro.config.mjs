@@ -16,5 +16,12 @@ export default defineConfig({
     adapter: vercel({
         edgeMiddleware: false
     }),
+    security: {
+        allowedDomains: [
+            { hostname: 'top-pelis.com', protocol: 'https' },
+            { hostname: 'www.top-pelis.com', protocol: 'https' },
+            { hostname: '**.vercel.app', protocol: 'https' },
+        ],
+    },
     integrations: [tailwind(), auth(), react(), alpinejs()]
 });
