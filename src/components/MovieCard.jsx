@@ -3,7 +3,8 @@ import { useUserMovies } from "hooks/useUserMovies"
 import { useCallback, useEffect, useState } from "react"
 import Stamp from "./Stamp";
 import { DiscardButton, UndoButton, WatchedButton } from "./icons/StatusButtons";
-import { getMovieProviderById, MOVIE_PROVIDERS } from "@libs/providers";
+import { getMovieProviderById } from "@libs/providers";
+import { matchesMovieFilters } from "../stores/movies";
 
 
 const statusBorderColors = {
@@ -92,13 +93,16 @@ export const MovieCard = ({ initialMovie, isVisible = returnTrue, fullDetail = f
 
 	useEffect(() => {
 		const userMovie = getUserMovies().find((m) => m.id === movie.id);
-		if (userMovie) {
-			setMovie({
-				...movie,
-				...userMovie,
-				visible: isVisible({ status: 'UNKNOWN', ...movie, ...userMovie }),
-			})
-		}
+		setMovie((prev) => {
+			const updated = {
+				...prev,
+				status: userMovie?.status || 'UNKNOWN',
+			};
+			return {
+				...updated,
+				visible: isVisible(updated),
+			};
+		});
 	}, [userMovies, getUserMovies, isVisible])
 
 	const handleStatusChange = useCallback((newStatus) => {
@@ -168,14 +172,14 @@ export const MovieCard = ({ initialMovie, isVisible = returnTrue, fullDetail = f
 							/>
 						</div>
 
-						<div class="flex items-center justify-center gap-1 min-h-12 md:min-h-8">
+						<div className="flex items-center justify-center gap-1 min-h-12 md:min-h-8">
 							{
 								movie?.provider_ids?.map(id => {
 									const provider = getMovieProviderById(id)
-									console.log(id)
+									if (!provider) return null
 									return (
-										<div class="">
-											<img class="rounded-lg w-auto max-h-12 md:max-h-8 object-cover" src={`https://media.themoviedb.org/t/p/original${provider?.logo_path}`} alt={provider?.provider_name} />
+										<div key={id}>
+											<img className="rounded-lg w-auto max-h-12 md:max-h-8 object-cover" src={`https://media.themoviedb.org/t/p/original${provider.logo_path}`} alt={provider.provider_name} />
 										</div>)
 								})
 							}
@@ -194,6 +198,6 @@ export const MovieCard = ({ initialMovie, isVisible = returnTrue, fullDetail = f
 
 export const FiltrableMovieCard = ({ initialMovie }) => {
 	const [movieFilters,] = useMovieFilters()
-	const isVisible = useCallback((movie) => ["UNKNOWN"].includes(movie.status) || !movieFilters?.showPendingMovies, [movieFilters])
+	const isVisible = useCallback((movie) => matchesMovieFilters(movie, movieFilters), [movieFilters])
 	return <MovieCard initialMovie={initialMovie} isVisible={isVisible} />
 }

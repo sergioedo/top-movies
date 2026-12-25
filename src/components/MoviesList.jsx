@@ -1,13 +1,11 @@
-import { useState, useCallback, useEffect } from 'react'
+import { useState, useEffect } from 'react'
 import { FiltrableMovieCard, MovieCard } from './MovieCard'
 import { useMovieFilters } from "hooks/useMovieFilters"
 import { useUserMovies } from "hooks/useUserMovies"
+import { matchesMovieFilters } from '../stores/movies'
 
 import "react-responsive-carousel/lib/styles/carousel.min.css"
-import { Carousel } from 'react-responsive-carousel'
 import { MoviesCarousel } from './MoviesCarousel'
-
-const returnTrue = () => true
 
 export const MoviesList = ({ initialMovies = [] }) => {
 	const [movies, setMovies] = useState(initialMovies)
@@ -17,9 +15,9 @@ export const MoviesList = ({ initialMovies = [] }) => {
 	useEffect(() => {
 		setMovies(initialMovies.filter(movie => {
 			const userMovie = getUserMovies().find((m) => m.id === movie.id);
-			return ["UNKNOWN"].includes(userMovie?.status || 'UNKNOWN') || !movieFilters?.showPendingMovies
+			return matchesMovieFilters({ ...movie, status: userMovie?.status || 'UNKNOWN' }, movieFilters)
 		}))
-	}, [movieFilters, userMovies, getUserMovies])
+	}, [initialMovies, movieFilters, userMovies, getUserMovies])
 
 	return (
 		<div>

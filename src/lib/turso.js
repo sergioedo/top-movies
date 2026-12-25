@@ -165,8 +165,8 @@ export async function getUserMovies(userEmail, genre_ids) {
 }
 
 export async function getNextUserMovies(userEmail, genre_ids) {
-	const userFilter = `LEFT JOIN user_movies um on m.id=um.movie_id
-						WHERE (um.status IS NULL OR um.status NOT IN ('WATCHED', 'DISCARD') AND um.user_email = ?)`
+	const userFilter = `LEFT JOIN user_movies um ON m.id = um.movie_id AND um.user_email = ?
+						WHERE (um.status IS NULL OR um.status NOT IN ('WATCHED', 'DISCARD'))`
 	const genreFilter = `EXISTS (
     					SELECT 1 FROM json_each(m.genre_ids) 
     					WHERE json_each.value IN (${genre_ids?.join(",")})

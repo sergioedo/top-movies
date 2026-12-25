@@ -145,9 +145,25 @@ export const getAllUserMoviesStats = (totalMoviesCount) => {
 
 // Movie Filters:
 export const defaultMovieFilters = {
-	showPendingMovies: true
+	showPendingMovies: true,
+	providerIds: [],
 }
-export const $movieFilters = persistentAtom('nano-movie-filters', defaultMovieFilters, storageEncoding)
+
+const filtersEncoding = {
+	encode: JSON.stringify,
+	decode: (value) => (value ? { ...defaultMovieFilters, ...JSON.parse(value) } : defaultMovieFilters),
+}
+
+export const $movieFilters = persistentAtom('nano-movie-filters', defaultMovieFilters, filtersEncoding)
+
+export const matchesMovieFilters = (movie, movieFilters) => {
+	const showPending = movieFilters?.showPendingMovies ?? true
+	const selectedProviders = movieFilters?.providerIds || []
+	const matchesStatus = !showPending || ["UNKNOWN"].includes(movie.status || "UNKNOWN")
+	const matchesProvider = selectedProviders.length === 0
+		|| (Array.isArray(movie.provider_ids) && movie.provider_ids.some((id) => selectedProviders.includes(id)))
+	return matchesStatus && matchesProvider
+}
 
 onMount($movies, () => {
 	// Mount mode
